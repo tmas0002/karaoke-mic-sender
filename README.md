@@ -44,7 +44,7 @@ flowchart TD
 > 📖 **サーバー本体側の構築手順**：Jellyfin 連携や .env の設定方法は **[karaoke-new 詳細構築ガイド (SETUP.md)](https://github.com/tmas0002/karaoke-new/blob/main/SETUP.md)** をご覧ください。
 
 ```bash
-git clone https://github.com
+git clone https://github.com/tmas0002/karaoke-mic-sender.git
 cd karaoke-mic-sender
 chmod +x install.sh
 ./install.sh <サーバーIP>   # 引数に karaoke-new サーバーPCのIPアドレスを指定
