@@ -1,0 +1,59 @@
+# Karaoke USB Mic Pitch Sender (`karaoke-mic-sender`)
+
+USBオーディオインターフェース（Steinberg UR22C / M-Audio Duo 等）に接続した有線／ワイヤレスマイクの音声からリアルタイムで音程（MIDIピッチ）と音量を解析し、カラオケ採点サーバー **[Jellyfin Karaoke Pro (`karaoke-new`)](https://github.com)** へ WebSocket 送信する Raspberry Pi 用常時稼働システムです。
+
+## カラオケシステム全体配線・接続図
+- **実線（───▶）**：有線接続（ケーブル）
+- **点線（┄┄┄▶）**：無線接続（Wi-Fi）
+
+```mermaid
+flowchart TD
+    MIC["マイク 1・2"] -->|マイクケーブル| AIF["オーディオインターフェース・UR22C / M-Audio Duo"]
+    AIF -->|USB| RPI["ラズベリーパイ・karaoke-mic-sender"]
+    RPI -->|有線LAN・WebSocket| SRV["カラオケサーバー・karaoke-new"]
+    SRV -.->|Wi-Fi| PHONE["スマホリモコン・管理画面"]
+    SRV -.->|Wi-Fi| STICK["ネットスティック・スカパー端末"]
+    STICK -->|HDMI| TV["テレビ画面・内蔵スピーカー"]
+    TV -->|伴奏音声| L_AUDIO["音響部"]
+    AIF -->|ダイレクトモニター出力・遅延0ms| L_MIC["マイク部"]
+
+    subgraph LASER["レーザーカラオケ本体・内蔵スピーカー"]
+        L_AUDIO
+        L_MIC
+    end
+```
+
+## `karaoke-new` との連携仕様
+
+- **専用スロットへの独立マッピング（全7マイク色分け対応）**
+  - オーディオインターフェースの Left (`INPUT 1`) を **`MIC1`**、Right (`INPUT 2`) を **`MIC2`** として送信します。
+  - `karaoke-new` 側の TV 画面・スマホリモコンの予約設定・採点エンジンでは、スマホリモコン側のマイク（`1P`〜`5P`）とは完全に分離された「有線マイク専用枠（`MIC1` / `MIC2`）」として認識され、全7スロット色分け表示や予約時のマイク指定・同時デュエット採点に対応します。
+- **認証・強制ログアウトとの独立性**
+  - `karaoke-new` 側に導入されたスマホリモコン用ワンタイムQR・4桁PINコード認証や、管理画面からの「全スマホ強制ログアウト（WebSocket即時切断）」を実行した場合でも、本機（ラズパイ）からの WebSocket 送信（`MIC1` / `MIC2`）は切断されず、常時採点待機状態を維持します。
+- **対応オーディオインターフェース自動検出**
+  - Steinberg UR22C および **M-Audio Duo** などの USB クラスコンプライアント機器を接続するだけで自動認識します（ドライバ不要）。
+- **遅延ゼロのカラオケ機器併用設計**
+  - オーディオインターフェースのダイレクトモニター出力をレーザーカラオケ本体［マイク部］へ直結することで、歌唱モニター遅延 0ms のエコー歌唱とリアルタイム精密採点を両立します。
+
+## セットアップ方法（Raspberry Pi OS）
+
+```bash
+git clone https://github.com
+cd karaoke-mic-sender
+chmod +x install.sh
+./install.sh <サーバーIP>   # 引数に karaoke-new サーバーPCのIPアドレスを指定
+```
+
+## 設定変更（環境変数）
+
+`/etc/systemd/system/karaoke-mic.service` 内の環境変数で変更できます（変更後は `sudo systemctl daemon-reload && sudo systemctl restart karaoke-mic.service` を実行）。
+- `KARAOKE_SERVER_HOST` : `karaoke-new` サーバーPCのIPアドレス
+- `KARAOKE_SERVER_PORT` : WebSocketポート番号（デフォルト `3000`）
+- `KARAOKE_DUET_MODE` : `true`（2本マイク `MIC1`/`MIC2`）/ `false`（1本マイク `MIC1` のみ）
+- `KARAOKE_NOISE_GATE` : 無音判定しきい値（デフォルト `0.0018`）
+
+## ライセンス・著作権・免責事項
+
+- 本プログラムは **Google Gemini** を活用して開発されたオープンソースソフトウェア（OSS）です。個人利用・学習目的での改変や利用は自由に行っていただけます。
+- 万が一、本リポジトリ内のコードや表記等に著作権侵害や権利上の問題がございましたら、Issues 等よりご連絡いただければ速やかに該当箇所の修正またはリポジトリの削除対応を行います。
+- 本ソフトウェアは作成者の趣味の産物として無保証で公開しています。サポート対応は原則行っておらず、改善や機能追加についても「気が向いたらやるかもしれないし、やらないかもしれない」というスタンスで自由に開発しておりますので、あらかじめご了承ください。
