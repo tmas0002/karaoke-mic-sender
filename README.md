@@ -13,7 +13,7 @@ flowchart TD
     AIF -->|USB| RPI["ラズベリーパイ・karaoke-mic-sender"]
     RPI -->|有線LAN・WebSocket| SRV["カラオケサーバー・karaoke-new"]
     SRV -.->|Wi-Fi| PHONE["スマホリモコン・管理画面"]
-    SRV -.->|Wi-Fi| STICK["ネットスティック端末"]
+    SRV -.->|Wi-Fi| STICK["ストリーミング端末（Fire TV / Android TV 等）"]
     STICK -->|HDMI| TV["テレビ画面・内蔵スピーカー"]
     TV -->|伴奏音声| L_AUDIO["音響部"]
     AIF -->|ダイレクトモニター出力・遅延0ms| L_MIC["マイク部"]
