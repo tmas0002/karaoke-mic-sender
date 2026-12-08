@@ -1,6 +1,6 @@
 # Karaoke USB Mic Pitch Sender (`karaoke-mic-sender`)
 
-USBオーディオインターフェース（Steinberg UR22C / M-Audio Duo 等）に接続した有線／ワイヤレスマイクの音声からリアルタイムで音程（MIDIピッチ）と音量を解析し、カラオケ採点サーバー **[Jellyfin Karaoke Pro (`karaoke-new`)](https://github.com)** へ WebSocket 送信する Raspberry Pi 用常時稼働システムです。
+USBオーディオインターフェース（Steinberg UR22C / M-Audio Duo 等）に接続した有線／ワイヤレスマイクの音声からリアルタイムで音程（MIDIピッチ）と音量を解析し、カラオケ採点サーバー **[Jellyfin Karaoke Pro (`karaoke-new`)](https://github.com/tmas0002/karaoke-new/blob/main/SETUP.md)** へ WebSocket 送信する Raspberry Pi 用常時稼働システムです。
 
 ## カラオケシステム全体配線・接続図
 - **実線（───▶）**：有線接続（ケーブル）
@@ -36,6 +36,8 @@ flowchart TD
   - オーディオインターフェースのダイレクトモニター出力をレーザーカラオケ本体［マイク部］へ直結することで、歌唱モニター遅延 0ms のエコー歌唱とリアルタイム精密採点を両立します。
 
 ## セットアップ方法（Raspberry Pi OS）
+
+> 📖 **サーバー本体側の構築手順**：Jellyfin 連携や .env の設定方法は **[karaoke-new 詳細構築ガイド (SETUP.md)](https://github.com/tmas0002/karaoke-new/blob/main/SETUP.md)** をご覧ください。
 
 ```bash
 git clone https://github.com
