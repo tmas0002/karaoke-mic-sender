@@ -6,7 +6,7 @@ Wants=network-online.target
 [Service]
 Type=simple
 Environment="KARAOKE_SERVER_HOST=192.168.0.100"
-Environment="KARAOKE_SERVER_PORT=3000"
+Environment="KARAOKE_SERVER_PORT=7300"
 Environment="KARAOKE_DUET_MODE=true"
 Environment="KARAOKE_NOISE_GATE=0.0018"
 ExecStart=/usr/bin/python3 /opt/karaoke-mic/mic_sender.py

@@ -54,7 +54,7 @@ chmod +x install.sh
 
 `/etc/systemd/system/karaoke-mic.service` 内の環境変数で変更できます（変更後は `sudo systemctl daemon-reload && sudo systemctl restart karaoke-mic.service` を実行）。
 - `KARAOKE_SERVER_HOST` : `karaoke-new` サーバーPCのIPアドレス
-- `KARAOKE_SERVER_PORT` : WebSocketポート番号（デフォルト `3000`）
+- `KARAOKE_SERVER_PORT` : WebSocketポート番号（デフォルト `7300`）
 - `KARAOKE_DUET_MODE` : `true`（2本マイク `MIC1`/`MIC2`）/ `false`（1本マイク `MIC1` のみ）
 - `KARAOKE_NOISE_GATE` : 無音判定しきい値（デフォルト `0.0018`）
 
