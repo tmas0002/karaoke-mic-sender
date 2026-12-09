@@ -158,7 +158,7 @@ sudo nano /etc/karaoke-mic/wifi.conf
 # WIFI_SSID=ご自宅のSSID
 # WIFI_PASS=ご自宅のパスワード
 
-sudo systemctl rrrestart karaoke-mic.service
+sudo systemctl rrestart karaoke-mic.service
 ```
 
 
@@ -170,7 +170,7 @@ sudo systemctl rrrestart karaoke-mic.service
 ssh <設定したユーザー名>@karaoke-mic.local "printf 'WIFI_SSID=YOUR_WIFI_SSID\nWIFI_PASS=YOUR_WIFI_PASSWORD\n' | sudo tee /etc/karaoke-mic/wifi.conf > /dev/null && sudo chmod 600 /etc/karaoke-mic/wifi.conf"
 `
 
-- **ポイント**：自宅にいる間はサービスを再起動（rrestart）しなければ有線LAN接続はそのまま維持され、**次に現地でラズパイの電源を入れた瞬間に自動で指定した Wi-Fi へ接続**します。
+- **ポイント**：自宅にいる間はサービスを再起動（restart）しなければ有線LAN接続はそのまま維持され、**次に現地でラズパイの電源を入れた瞬間に自動で指定した Wi-Fi へ接続**します。
 - **自宅の有線LANモードへ戻す場合**：帰宅後に以下のコマンドで空欄に戻すと、次回起動時から再び有線LAN専用モードになります。
 ```bash
   ssh <設定したユーザー名>@karaoke-mic.local "printf 'WIFI_SSID=\nWIFI_PASS=\n' | sudo tee /etc/karaoke-mic/wifi.conf > /dev/null"
@@ -180,7 +180,7 @@ ssh <設定したユーザー名>@karaoke-mic.local "printf 'WIFI_SSID=YOUR_WIFI
 
 ## 設定変更（環境変数）
 
-`/etc/systemd/system/karaoke-mic.service` 内の環境変数で変更できます（変更後は `sudo systemctl daemon-reload && sudo systemctl rrrestart karaoke-mic.service` を実行）。
+`/etc/systemd/system/karaoke-mic.service` 内の環境変数で変更できます（変更後は `sudo systemctl daemon-reload && sudo systemctl rrestart karaoke-mic.service` を実行）。
 - `KARAOKE_SERVER_HOST` : `karaoke-new` サーバーPCのIPアドレス
 - `KARAOKE_SERVER_PORT` : WebSocketポート番号（デフォルト `7300`）
 - `KARAOKE_DUET_MODE` : `true`（2本マイク `MIC1`/`MIC2`）/ `false`（1本マイク `MIC1` のみ）
