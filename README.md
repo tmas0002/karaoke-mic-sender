@@ -42,13 +42,14 @@ flowchart TD
 
 ## セットアップ方法
 
-> 📖 詳細は [karaoke-new 詳細構築ガイド (SETUP.md)](https://github.com) をご覧ください。
+> 📖 **サーバー本体側の構築手順**：詳細は [karaoke-new 詳細構築ガイド (`SETUP.md`)](https://github.com) をご覧ください。
 
-### ステップ 1：動作要件
-- Raspberry Pi 4 Model B または Pi 5 など
+### ステップ 1：動作要件・推奨機材
+Raspberry Pi 4 Model B（2GB以上）または Raspberry Pi 5 などの64-bit対応モデル。推奨OSは Raspberry Pi OS (Legacy, 64-bit) Lite、microSDは16GB〜32GB、電源は公式推奨品（Pi 4は5V/3.0A以上）、オーディオ機器はUSBクラスコンプライアント対応インターフェースを使用します。
 
-### ステップ 2〜3：インストール手順詳細は GitHub リポジトリをご確認ください。
-## 設定変更（環境変数）
+### ステップ 2〜3：インストール手順
+Raspberry Pi ImagerによるOS書き込み（初回Wi-Fi・SSH設定）後、SSHでラズパイにログインし、GitHubリポジトリからインストーラを実行します。
+詳細は [GitHub リポジトリ](https://github.com) をご確認ください。## 設定変更（環境変数）
 
 `/etc/systemd/system/karaoke-mic.service` 内の環境変数で変更できます（変更後は `sudo systemctl daemon-reload && sudo systemctl rrestart karaoke-mic.service` を実行）。
 - `KARAOKE_SERVER_HOST` : `karaoke-new` サーバーPCのIPアドレス
