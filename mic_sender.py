@@ -218,6 +218,15 @@ def ensure_wifi():
         return
     if not ssid or ssid in ("YOUR_WIFI_SSID", "DEFAULT", "NONE"):
         print("[NET] Wired LAN mode (default/empty WIFI_SSID)")
+        try:
+            import subprocess
+            res = subprocess.run(["nmcli", "-t", "-f", "UUID,TYPE", "connection", "show"], capture_output=True, text=True)
+            for row in res.stdout.splitlines():
+                if ":802-11-wireless" in row:
+                    uuid = row.split(":", 1)[0]
+                    subprocess.run(["nmcli", "connection", "delete", uuid], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        except Exception:
+            pass
         return
     print(f"[NET] Connecting to Wi-Fi SSID: {ssid} ...")
     try:
