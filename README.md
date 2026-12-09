@@ -92,10 +92,10 @@ chmod +x install.sh
 2. **書き込み済み microSD カードの `bootfs` 領域へ `wifi.conf` を直接配置する方法（任意）**
    - **Windows PC の場合**：microSD カードを挿すとエクスプローラーに認識される `bootfs`（または `boot`）ドライブ直下に、本リポジトリの `wifi.conf.example` を `wifi.conf` にリネームしてコピーし、メモ帳等で `WIFI_SSID` と `WIFI_PASS` を記入します（未設定・デフォルト値のままなら有線LAN動作になります）。
    - **Linux CLI の場合**：マウントされたブートパーティション（例：`/media/$USER/bootfs` や `/mnt/boot`）へ同様に `wifi.conf` を配置します。
-     ```bash
+```bash
      cp wifi.conf.example /media/\$USER/bootfs/wifi.conf
      nano /media/\$USER/bootfs/wifi.conf
-     ```
+```
 #### `bootfs` 領域への `wifi.conf` 直接配置が役立つ具体的なパターン
 - **ポータブル運用（持ち運び）**：自宅では有線LANで使い、友人宅やイベント会場へ持ち運ぶ時だけ PC のメモ帳等で `bootfs/wifi.conf` に現地の SSID・パスワードを記入して自動接続できます。
 - **ルーター買い替え・パスワード変更時**：旧ルーターが無くなり SSH 接続できなくなった状態でも、microSD を PC に挿して `bootfs/wifi.conf` を書き換えるだけで画面を繋がずに復旧できます。
@@ -107,14 +107,14 @@ chmod +x install.sh
    - microSD カードをラズパイに挿して電源を入れ、手元の PC のターミナル（PowerShell / Linux 端末）から SSH ログインして以下を実行します。
   > ⚠️ **SSH ホスト鍵の警告が出た場合**：2台目や OS の焼き直し時に `WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!` と表示されて接続できない場合は、PC 側のターミナルで `ssh-keygen -R karaoke-mic.local` を実行して古い鍵を削除してから再度 `ssh` コマンドを実行してください。
 
-     ```bash
+```bash
      ssh your_user@karaoke-mic.local
     sudo apt-get update && sudo apt-get install -y git
      git clone https://github.com/tmas0002/karaoke-mic-sender.git
      cd karaoke-mic-sender
      chmod +x install.sh
      ./install.sh
-     ```
+```
 <details>
 <summary><b>▶ オプション：SSH 経由やファイル編集で後から Wi-Fi を切り替える場合</b></summary>
 
@@ -146,7 +146,7 @@ ssh your_user@karaoke-mic.local "printf 'WIFI_SSID=YOUR_WIFI_SSID\nWIFI_PASS=YOU
 
 - **ポイント**：自宅にいる間はサービスを再起動（rrestart）しなければ有線LAN接続はそのまま維持され、**次に現地でラズパイの電源を入れた瞬間に自動で指定した Wi-Fi へ接続**します。
 - **自宅の有線LANモードへ戻す場合**：帰宅後に以下のコマンドで空欄に戻すと、次回起動時から再び有線LAN専用モードになります。
-  ```bash
+```bash
   ssh your_user@karaoke-mic.local "printf 'WIFI_SSID=\nWIFI_PASS=\n' | sudo tee /etc/karaoke-mic/wifi.conf > /dev/null"
   `
 
