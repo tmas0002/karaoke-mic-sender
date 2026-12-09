@@ -86,9 +86,6 @@ chmod +x install.sh
 ### パターンB：別のPC（Windows / Linux CLI 等）に microSD カードを挿して事前設定する方法
 モニターやキーボードをラズパイに繋がない（ヘッドレス）環境向けのセットアップ手順です。
 
-1. **OS 書き込み時の事前設定（Windows / Linux / macOS 共通）**
-   - 手元の PC に microSD カードを挿し、公式ツール **Raspberry Pi Imager** で Raspberry Pi OS を書き込みます。
-   - 書き込み前の「OS カスタマイズ（設定編集）」で **SSH の有効化**・**ユーザー名／パスワード**・（Wi-Fi 利用時は）**Wi-Fi の SSID／パスワード** を設定して書き込みます。
 2. **書き込み済み microSD カードの `bootfs` 領域へ `wifi.conf` を直接配置する方法（任意）**
    - **Windows PC の場合**：microSD カードを挿すとエクスプローラーに認識される `bootfs`（または `boot`）ドライブ直下に、本リポジトリの `wifi.conf.example` を `wifi.conf` にリネームしてコピーし、メモ帳等で `WIFI_SSID` と `WIFI_PASS` を記入します（未設定・デフォルト値のままなら有線LAN動作になります）。
    - **Linux CLI の場合**：マウントされたブートパーティション（例：`/media/$USER/bootfs` や `/mnt/boot`）へ同様に `wifi.conf` を配置します。
@@ -101,7 +98,7 @@ chmod +x install.sh
 - **ルーター買い替え・パスワード変更時**：旧ルーターが無くなり SSH 接続できなくなった状態でも、microSD を PC に挿して `bootfs/wifi.conf` を書き換えるだけで画面を繋がずに復旧できます。
 - **スマホの SD カードリーダーでの切り替え**：`bootfs` は汎用的な FAT32 形式のため、PC が無い場所でもスマホ用リーダーから編集してテザリング先へ繋ぎ変えられます。
 
-3. **ラズパイ起動後のリモートインストール（PC から SSH 接続）**
+#### 3. ラズパイ起動後のリモートインストール（PC から SSH 接続）
    - microSD カードをラズパイに挿して電源を入れ、手元の PC のターミナル（PowerShell / Linux 端末）から SSH ログインして以下を実行します。
      ```bash
      ssh your_user@karaoke-mic.local
@@ -125,7 +122,7 @@ sudo nano /etc/karaoke-mic/wifi.conf
 # WIFI_SSID=ご自宅のSSID
 # WIFI_PASS=ご自宅のパスワード
 
-sudo systemctl restart karaoke-mic.service
+sudo systemctl rrestart karaoke-mic.service
 ```
 
 
@@ -133,19 +130,19 @@ sudo systemctl restart karaoke-mic.service
 
 自宅では有線LANで運用しつつ、「あとで友人宅やイベント会場へ持ち出す時に現地 Wi-Fi へ自動接続させたい」場合は、microSD カードを抜かずに手元の PC から SSH 経由で設定を書き込めます。
 
-`ash
+````bash
 ssh your_user@karaoke-mic.local "printf 'WIFI_SSID=YOUR_WIFI_SSID\nWIFI_PASS=YOUR_WIFI_PASSWORD\n' | sudo tee /etc/karaoke-mic/wifi.conf > /dev/null && sudo chmod 600 /etc/karaoke-mic/wifi.conf"
 `
 
-- **ポイント**：自宅にいる間はサービスを再起動（estart）しなければ有線LAN接続はそのまま維持され、**次に現地でラズパイの電源を入れた瞬間に自動で指定した Wi-Fi へ接続**します。
+- **ポイント**：自宅にいる間はサービスを再起動（restart）しなければ有線LAN接続はそのまま維持され、**次に現地でラズパイの電源を入れた瞬間に自動で指定した Wi-Fi へ接続**します。
 - **自宅の有線LANモードへ戻す場合**：帰宅後に以下のコマンドで空欄に戻すと、次回起動時から再び有線LAN専用モードになります。
-  `ash
+  ````bash
   ssh your_user@karaoke-mic.local "printf 'WIFI_SSID=\nWIFI_PASS=\n' | sudo tee /etc/karaoke-mic/wifi.conf > /dev/null"
   `
 
 ## 設定変更（環境変数）
 
-`/etc/systemd/system/karaoke-mic.service` 内の環境変数で変更できます（変更後は `sudo systemctl daemon-reload && sudo systemctl restart karaoke-mic.service` を実行）。
+`/etc/systemd/system/karaoke-mic.service` 内の環境変数で変更できます（変更後は `sudo systemctl daemon-reload && sudo systemctl rrestart karaoke-mic.service` を実行）。
 - `KARAOKE_SERVER_HOST` : `karaoke-new` サーバーPCのIPアドレス
 - `KARAOKE_SERVER_PORT` : WebSocketポート番号（デフォルト `7300`）
 - `KARAOKE_DUET_MODE` : `true`（2本マイク `MIC1`/`MIC2`）/ `false`（1本マイク `MIC1` のみ）
