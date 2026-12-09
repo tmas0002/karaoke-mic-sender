@@ -1,4 +1,4 @@
-#!/bin/bash
+﻿#!/bin/bash
 set -e
 sudo apt-get update
 sudo apt-get install -y python3-numpy python3-websockets python3-pip libportaudio2 python3-av python3-aioice python3-cryptography
