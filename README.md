@@ -60,9 +60,12 @@ flowchart TD
 
 1. **デバイス・OS・ストレージの選択**
    - PC に microSD カードを挿して公式ツール **Raspberry Pi Imager** を起動し、機種・**Raspberry Pi OS (Legacy, 64-bit) Lite（Bookworm ベース）**・microSD カードを選択します。
-2. **「次へ」を押した後の設定画面で「設定を編集する」をクリック**
-   - **「一般」タブ**：ホスト名（karaoke-mic）、ユーザー名・パスワード（例：your_user / YOUR_PASSWORD）、Wi-Fi の SSID（YOUR_WIFI_SSID）とパスワード（YOUR_WIFI_PASSWORD）を入力します（※ Pi 3B 無印など 2.4GHz 専用機の場合は 2.4GHz 帯の SSID を指定してください）。
-   - **「サービス」タブ**：**SSH を有効化する** にチェックを入れ、**「パスワード認証を使う」** を選択して保存し、「はい」で書き込みます。
+2. **ストレージ（microSD）選択後に自動で表示されるカスタマイズ設定を入力**
+   - **Hostname（ホスト名）**：`karaoke-mic`（これで `ssh your_user@karaoke-mic.local` で接続できます）
+   - **Localisation（地域設定）**：タイムゾーンを **`Asia/Tokyo`**（東京）に設定します（これにより日本の Wi-Fi リージョン／チャンネル規制が自動適用されます）。
+   - **User（ユーザー設定）**：任意のユーザー名（例：`your_user`）とパスワード（例：`YOUR_PASSWORD`）を設定します。
+   - **Wi-Fi（無線LAN設定）**：ご自宅の Wi-Fi の SSID（`YOUR_WIFI_SSID`）とパスワード（`YOUR_WIFI_PASSWORD`）を入力します（※ Pi 3B 無印など 2.4GHz 専用機の場合は 2.4GHz 帯の SSID を指定してください）。
+   - **SSH（リモート接続）**：**SSH を有効化** し、**パスワード認証（Password authentication）** を選択して書き込みを開始します。
 3. **書き込み完了後の起動（重要：ファイルは手動編集しない）**
    - 書き込み完了後、microSD カード内のシステムファイルは書き換えずにそのままラズパイへ挿し、電源を入れて **約 2〜3 分** 待ちます（内部でパーティション拡張と自動再起動が 1 回行われます）。
 
