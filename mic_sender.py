@@ -166,7 +166,7 @@ def ensure_wifi():
         print(f"[WIFI] Setup warning: {e}")
 
 def discover_server(default_host, port):
-    if default_host: return default_host
+    if default_host: return default_host or "127.0.0.1"
     from concurrent.futures import ThreadPoolExecutor
     try:
         s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
@@ -180,7 +180,7 @@ def discover_server(default_host, port):
             try:
                 c = socket.create_connection((ip, port), timeout=0.25)
                 c.sendall(f"GET /api/info HTTP/1.0\r\nHost: {ip}\r\n\r\n".encode())
-                res = c.recv(256)
+                res = c.recv(2048)
                 c.close()
                 if b"expiresInSec" in res or b"activeJoinPin" in res:
                     found.append(ip)
@@ -192,7 +192,7 @@ def discover_server(default_host, port):
             return found[0]
     except Exception:
         pass
-    return default_host
+    return default_host or "127.0.0.1"
 
 def ensure_wifi():
     cands = [os.getenv("KARAOKE_WIFI_CONF", ""), "/boot/firmware/wifi.conf", "/boot/wifi.conf", "/etc/karaoke-mic/wifi.conf"]
