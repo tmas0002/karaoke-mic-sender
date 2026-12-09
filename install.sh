@@ -15,3 +15,6 @@ RestartSec=2
 
 [Install]
 WantedBy=multi-user.target
+
+sudo mkdir -p /etc/karaoke-mic
+if [ ! -f /etc/karaoke-mic/wifi.conf ]; then sudo cp wifi.conf.example /etc/karaoke-mic/wifi.conf && sudo chmod 600 /etc/karaoke-mic/wifi.conf; fi

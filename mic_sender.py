@@ -126,6 +126,45 @@ def rtc_thread():
     asyncio.set_event_loop(rtc_loop)
     rtc_loop.run_forever()
 
+def ensure_wifi():
+    import subprocess
+    conf_paths = ["/etc/karaoke-mic/wifi.conf", os.path.join(os.path.dirname(__file__), "wifi.conf")]
+    cfg = {}
+    for p in conf_paths:
+        if os.path.exists(p):
+            with open(p, "r", encoding="utf-8") as f:
+                for line in f:
+                    line = line.strip()
+                    if line and not line.startswith("#") and "=" in line:
+                        k, v = line.split("=", 1)
+                        cfg[k.strip()] = v.strip().strip('"').strip("'")
+            break
+    ssid = cfg.get("WIFI_SSID", "")
+    pw = cfg.get("WIFI_PASSWORD", "")
+    country = cfg.get("WIFI_COUNTRY", "JP")
+    if not ssid or ssid == "Your_WiFi_SSID":
+        return
+    try:
+        subprocess.run(["sudo", "rfkill", "unblock", "wifi"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        res = subprocess.run(["nmcli", "-t", "-f", "ACTIVE,SSID", "dev", "wifi"], capture_output=True, text=True)
+        if res.returncode == 0:
+            if f"yes:{ssid}" in res.stdout.splitlines():
+                return
+            print(f"[WIFI] Connecting to {ssid} via nmcli...")
+            subprocess.run(["sudo", "nmcli", "dev", "wifi", "connect", ssid, "password", pw], check=False)
+            return
+    except FileNotFoundError:
+        pass
+    try:
+        wpa_conf = f'ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev\nupdate_config=1\ncountry={country}\nnetwork={{\n    ssid="{ssid}"\n    psk="{pw}"\n}}\n'
+        with open("/tmp/karaoke_wpa.conf", "w", encoding="utf-8") as wf:
+            wf.write(wpa_conf)
+        subprocess.run(["sudo", "mv", "/tmp/karaoke_wpa.conf", "/etc/wpa_supplicant/wpa_supplicant.conf"], check=False)
+        subprocess.run(["sudo", "wpa_cli", "-i", "wlan0", "reconfigure"], check=False)
+        print(f"[WIFI] Configured wpa_supplicant for {ssid}")
+    except Exception as e:
+        print(f"[WIFI] Setup warning: {e}")
+
 def discover_server(default_host, port):
     from concurrent.futures import ThreadPoolExecutor
     try:
@@ -242,6 +281,7 @@ def find_usb_mic():
     return None, 48000
 
 if __name__ == "__main__":
+    ensure_wifi()
     threading.Thread(target=rtc_thread, daemon=True).start()
     threading.Thread(target=ws_worker, daemon=True).start()
     threading.Thread(target=process_worker, daemon=True).start()

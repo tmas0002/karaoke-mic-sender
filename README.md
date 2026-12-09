@@ -51,6 +51,21 @@ chmod +x install.sh
 ./install.sh <サーバーIP>   # 引数に karaoke-new サーバーPCのIPアドレスを指定
 ```
 
+## Wi-Fi 自動接続設定（有線LAN / 無線LAN 両対応）
+
+本機は **有線LAN** と **Wi-Fi（無線LAN）** のどちらでも動作します。
+
+- **初期状態（有線LANモード）**：`/etc/karaoke-mic/wifi.conf` の `WIFI_SSID` がデフォルト値（`YOUR_WIFI_SSID`）または空欄のままの場合、Wi-Fi 接続処理をスキップして**有線LAN接続**として動作します。
+- **Wi-Fi 接続に切り替える場合**：ラズパイ上の設定ファイル `/etc/karaoke-mic/wifi.conf` を編集し、ご自宅の SSID とパスワードを記入してサービスを再起動すると、起動時に自動で Wi-Fi へ接続します。
+
+```bash
+sudo nano /etc/karaoke-mic/wifi.conf
+# WIFI_SSID=ご自宅のSSID
+# WIFI_PASS=ご自宅のパスワード
+
+sudo systemctl restart karaoke-mic.service
+```
+
 ## 設定変更（環境変数）
 
 `/etc/systemd/system/karaoke-mic.service` 内の環境変数で変更できます（変更後は `sudo systemctl daemon-reload && sudo systemctl restart karaoke-mic.service` を実行）。

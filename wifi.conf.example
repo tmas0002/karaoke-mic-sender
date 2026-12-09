@@ -1,0 +1,4 @@
+# Raspberry Pi Wi-Fi 自動接続設定ファイル (/etc/karaoke-mic/wifi.conf)
+# ※ デフォルト値 (YOUR_WIFI_SSID) のまま、または空欄の場合はWi-Fi接続をスキップし、有線LAN接続として動作します。
+WIFI_SSID=YOUR_WIFI_SSID
+WIFI_PASS=YOUR_WIFI_PASSWORD
