@@ -51,6 +51,29 @@ chmod +x install.sh
 ./install.sh <サーバーIP>   # 引数に karaoke-new サーバーPCのIPアドレスを指定
 ```
 
+### 別のPC（Windows / Linux CLI 等）に microSD カードを挿して事前設定する方法
+
+モニターやキーボードをラズパイに直接繋がず、手元のパソコンに microSD カードを挿してヘッドレス（遠隔操作）でセットアップする手順です。
+
+1. **OS 書き込み時の事前設定（Windows / Linux / macOS 共通）**
+   - PC に microSD カードを挿し、公式ツール **Raspberry Pi Imager** で Raspberry Pi OS を書き込みます。
+   - 書き込み前の「OS カスタマイズ（設定編集）」で **SSH の有効化**・**ユーザー名／パスワード**・（Wi-Fi 利用時は）**Wi-Fi の SSID／パスワード** を入力して書き込みます。
+2. **書き込み済み microSD カードの ootfs 領域へ wifi.conf を直接配置する方法（任意）**
+   - **Windows PC の場合**：microSD カードを挿すとエクスプローラーに認識される ootfs（または oot）ドライブ直下に、本リポジトリの wifi.conf.example を wifi.conf にリネームしてコピーし、メモ帳等で WIFI_SSID と WIFI_PASS を記入します（未設定・デフォルト値のままなら有線LAN動作になります）。
+   - **Linux CLI の場合**：マウントされたブートパーティション（例：/media//bootfs や /mnt/boot）へ同様に wifi.conf を配置します。
+     `ash
+     cp wifi.conf.example /media/\/bootfs/wifi.conf
+     nano /media/\/bootfs/wifi.conf
+     `
+3. **ラズパイ起動後のリモートインストール（PC から SSH 接続）**
+   - microSD カードをラズパイに挿して電源を入れ、PC のターミナル（PowerShell / Linux 端末）から SSH ログインして以下を実行します。
+     `ash
+     ssh pi@karaoke-mic.local
+     git clone https://github.com
+     cd karaoke-mic-sender
+     chmod +x install.sh
+     ./install.sh
+     `
 ## Wi-Fi 自動接続設定（有線LAN / 無線LAN 両対応）
 
 本機は **有線LAN** と **Wi-Fi（無線LAN）** のどちらでも動作します。

@@ -194,7 +194,8 @@ def discover_server(default_host, port):
     return default_host
 
 def ensure_wifi():
-    conf_path = os.getenv("KARAOKE_WIFI_CONF", "/etc/karaoke-mic/wifi.conf")
+    cands = [os.getenv("KARAOKE_WIFI_CONF", ""), "/boot/firmware/wifi.conf", "/boot/wifi.conf", "/etc/karaoke-mic/wifi.conf"]
+    conf_path = next((p for p in cands if p and os.path.exists(p)), "")
     if not os.path.exists(conf_path):
         print("[NET] Wired LAN mode (no wifi.conf)")
         return
