@@ -40,40 +40,46 @@ flowchart TD
 - **遅延ゼロのカラオケ機器併用設計**
   - オーディオインターフェースのダイレクトモニター出力をレーザーカラオケ本体［マイク部］へ直結することで、歌唱モニター遅延 0ms のエコー歌唱とリアルタイム精密採点を両立します。
 
-## セットアップ方法（Raspberry Pi OS）
+## セットアップ方法
 
-> 📖 **サーバー本体側の構築手順**：Jellyfin 連携や .env の設定方法は **[karaoke-new 詳細構築ガイド (SETUP.md)](https://github.com/tmas0002/karaoke-new/blob/main/SETUP.md)** をご覧ください。
+> 📖 **サーバー本体側の構築手順**：Jellyfin 連携や `.env` の設定方法は **[karaoke-new 詳細構築ガイド (`SETUP.md`)](https://github.com/tmas0002/karaoke-new/blob/main/SETUP.md)** をご覧ください。
+
+環境に合わせて、**パターンA** または **パターンB** のいずれかの手順でセットアップしてください。
+
+### パターンA：Raspberry Pi OS から直接セットアップする方法
+モニターとキーボードを接続した Raspberry Pi でターミナルを開き、以下のコマンドを順番に実行します。
 
 ```bash
 git clone https://github.com/tmas0002/karaoke-mic-sender.git
 cd karaoke-mic-sender
 chmod +x install.sh
-./install.sh <サーバーIP>   # 引数に karaoke-new サーバーPCのIPアドレスを指定
+
+# 自動検出（DHCP）を使う場合は引数なしで実行（サーバーIPを固定したい場合のみ後ろにIPを指定）
+./install.sh
 ```
 
-### 別のPC（Windows / Linux CLI 等）に microSD カードを挿して事前設定する方法
-
-モニターやキーボードをラズパイに直接繋がず、手元のパソコンに microSD カードを挿してヘッドレス（遠隔操作）でセットアップする手順です。
+### パターンB：別のPC（Windows / Linux CLI 等）に microSD カードを挿して事前設定する方法
+モニターやキーボードをラズパイに繋がない（ヘッドレス）環境向けのセットアップ手順です。
 
 1. **OS 書き込み時の事前設定（Windows / Linux / macOS 共通）**
-   - PC に microSD カードを挿し、公式ツール **Raspberry Pi Imager** で Raspberry Pi OS を書き込みます。
-   - 書き込み前の「OS カスタマイズ（設定編集）」で **SSH の有効化**・**ユーザー名／パスワード**・（Wi-Fi 利用時は）**Wi-Fi の SSID／パスワード** を入力して書き込みます。
-2. **書き込み済み microSD カードの ootfs 領域へ wifi.conf を直接配置する方法（任意）**
-   - **Windows PC の場合**：microSD カードを挿すとエクスプローラーに認識される ootfs（または oot）ドライブ直下に、本リポジトリの wifi.conf.example を wifi.conf にリネームしてコピーし、メモ帳等で WIFI_SSID と WIFI_PASS を記入します（未設定・デフォルト値のままなら有線LAN動作になります）。
-   - **Linux CLI の場合**：マウントされたブートパーティション（例：/media//bootfs や /mnt/boot）へ同様に wifi.conf を配置します。
-     `ash
-     cp wifi.conf.example /media/\/bootfs/wifi.conf
-     nano /media/\/bootfs/wifi.conf
-     `
+   - 手元の PC に microSD カードを挿し、公式ツール **Raspberry Pi Imager** で Raspberry Pi OS を書き込みます。
+   - 書き込み前の「OS カスタマイズ（設定編集）」で **SSH の有効化**・**ユーザー名／パスワード**・（Wi-Fi 利用時は）**Wi-Fi の SSID／パスワード** を設定して書き込みます。
+2. **書き込み済み microSD カードの `bootfs` 領域へ `wifi.conf` を直接配置する方法（任意）**
+   - **Windows PC の場合**：microSD カードを挿すとエクスプローラーに認識される `bootfs`（または `boot`）ドライブ直下に、本リポジトリの `wifi.conf.example` を `wifi.conf` にリネームしてコピーし、メモ帳等で `WIFI_SSID` と `WIFI_PASS` を記入します（未設定・デフォルト値のままなら有線LAN動作になります）。
+   - **Linux CLI の場合**：マウントされたブートパーティション（例：`/media/$USER/bootfs` や `/mnt/boot`）へ同様に `wifi.conf` を配置します。
+     ```bash
+     cp wifi.conf.example /media/\$USER/bootfs/wifi.conf
+     nano /media/\$USER/bootfs/wifi.conf
+     ```
 3. **ラズパイ起動後のリモートインストール（PC から SSH 接続）**
-   - microSD カードをラズパイに挿して電源を入れ、PC のターミナル（PowerShell / Linux 端末）から SSH ログインして以下を実行します。
-     `ash
+   - microSD カードをラズパイに挿して電源を入れ、手元の PC のターミナル（PowerShell / Linux 端末）から SSH ログインして以下を実行します。
+     ```bash
      ssh pi@karaoke-mic.local
-     git clone https://github.com
+     git clone https://github.com/tmas0002/karaoke-mic-sender.git
      cd karaoke-mic-sender
      chmod +x install.sh
      ./install.sh
-     `
+     ```
 ## Wi-Fi 自動接続設定（有線LAN / 無線LAN 両対応）
 
 本機は **有線LAN** と **Wi-Fi（無線LAN）** のどちらでも動作します。
