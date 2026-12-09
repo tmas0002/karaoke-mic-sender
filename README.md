@@ -128,6 +128,21 @@ sudo nano /etc/karaoke-mic/wifi.conf
 sudo systemctl restart karaoke-mic.service
 ```
 
+
+### 有線LAN運用中に、出先用の Wi-Fi 設定を事前に SSH で仕込んでおく方法
+
+自宅では有線LANで運用しつつ、「あとで友人宅やイベント会場へ持ち出す時に現地 Wi-Fi へ自動接続させたい」場合は、microSD カードを抜かずに手元の PC から SSH 経由で設定を書き込めます。
+
+`ash
+ssh your_user@karaoke-mic.local "printf 'WIFI_SSID=YOUR_WIFI_SSID\nWIFI_PASS=YOUR_WIFI_PASSWORD\n' | sudo tee /etc/karaoke-mic/wifi.conf > /dev/null && sudo chmod 600 /etc/karaoke-mic/wifi.conf"
+`
+
+- **ポイント**：自宅にいる間はサービスを再起動（estart）しなければ有線LAN接続はそのまま維持され、**次に現地でラズパイの電源を入れた瞬間に自動で指定した Wi-Fi へ接続**します。
+- **自宅の有線LANモードへ戻す場合**：帰宅後に以下のコマンドで空欄に戻すと、次回起動時から再び有線LAN専用モードになります。
+  `ash
+  ssh your_user@karaoke-mic.local "printf 'WIFI_SSID=\nWIFI_PASS=\n' | sudo tee /etc/karaoke-mic/wifi.conf > /dev/null"
+  `
+
 ## 設定変更（環境変数）
 
 `/etc/systemd/system/karaoke-mic.service` 内の環境変数で変更できます（変更後は `sudo systemctl daemon-reload && sudo systemctl restart karaoke-mic.service` を実行）。
