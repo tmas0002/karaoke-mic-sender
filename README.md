@@ -83,6 +83,9 @@ chmod +x install.sh
 ./install.sh
 ```
 
+<details>
+<summary><b>▶ オプション：<code>wifi.conf</code> を使って後から Wi-Fi を切り替える場合</b></summary>
+
 ### パターンB：別のPC（Windows / Linux CLI 等）に microSD カードを挿して事前設定する方法
 モニターやキーボードをラズパイに繋がない（ヘッドレス）環境向けのセットアップ手順です。
 
@@ -139,6 +142,8 @@ ssh your_user@karaoke-mic.local "printf 'WIFI_SSID=YOUR_WIFI_SSID\nWIFI_PASS=YOU
   ````bash
   ssh your_user@karaoke-mic.local "printf 'WIFI_SSID=\nWIFI_PASS=\n' | sudo tee /etc/karaoke-mic/wifi.conf > /dev/null"
   `
+
+</details>
 
 ## 設定変更（環境変数）
 
