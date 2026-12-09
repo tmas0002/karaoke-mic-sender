@@ -139,6 +139,8 @@ sudo journalctl -u karaoke-mic.service -n 15 --no-pager
 sudo systemctl status karaoke-mic.service --no-pager
 sudo journalctl -u karaoke-mic.service -n 15 --no-pager
 ```
+</details>
+
 <details>
 <summary><b>🔧 【クリックして展開】オプション：SSH 経由やファイル編集で後から Wi-Fi を切り替える場合</b></summary>
 
