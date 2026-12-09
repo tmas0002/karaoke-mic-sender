@@ -182,10 +182,10 @@ sudo systemctl restart karaoke-mic.service
 ssh <設定したユーザー名>@karaoke-mic.local "printf 'WIFI_SSID=YOUR_WIFI_SSID\nWIFI_PASS=YOUR_WIFI_PASSWORD\n' | sudo tee /etc/karaoke-mic/wifi.conf > /dev/null && sudo chmod 600 /etc/karaoke-mic/wifi.conf"
 ```
 
-- **有線LANモードに戻す場合**：以下のコマンドで設定を空にすると、次回起動時から有線LAN専用モードに戻ります。
+- **有線LANモードに戻す場合**：以下のコマンドで設定を空にすると、その場でサービスが再起動して Wi-Fi 情報が自動消去され、有線LAN専用モードに戻ります。
 
 ```bash
-ssh <設定したユーザー名>@karaoke-mic.local "printf 'WIFI_SSID=\nWIFI_PASS=\n' | sudo tee /etc/karaoke-mic/wifi.conf > /dev/null"
+ssh <設定したユーザー名>@karaoke-mic.local "printf 'WIFI_SSID=\nWIFI_PASS=\n' | sudo tee /etc/karaoke-mic/wifi.conf > /dev/null && sudo systemctl restart karaoke-mic.service"
 ```
 </details>
 
