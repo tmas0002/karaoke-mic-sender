@@ -8,7 +8,7 @@ Type=simple
 Environment="KARAOKE_SERVER_PORT=7300"
 Environment="KARAOKE_DUET_MODE=true"
 Environment="KARAOKE_NOISE_GATE=0.0018"
-ExecStartPre=-/opt/karaoke-mic/wifi_connect.sh
+ExecStartPre=-/usr/bin/python3 /opt/karaoke-mic/wifi_connect.py
 ExecStart=/usr/bin/python3 -u /opt/karaoke-mic/mic_sender.py
 Restart=always
 RestartSec=2
