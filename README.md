@@ -1,4 +1,4 @@
-﻿# Karaoke USB Mic Pitch Sender (`karaoke-mic-sender`)
+# Karaoke USB Mic Pitch Sender (`karaoke-mic-sender`)
 
 USBオーディオインターフェース（Steinberg UR22C / M-Audio Duo 等）に接続した有線／ワイヤレスマイクの音声からリアルタイムで音程（MIDIピッチ）と音量を解析し、カラオケ採点サーバー **[Jellyfin Karaoke Pro (`karaoke-new`)](https://github.com/tmas0002/karaoke-new)** へ WebSocket 送信する Raspberry Pi 用常時稼働システムです。
 
@@ -61,7 +61,7 @@ flowchart TD
 1. **デバイス・OS・ストレージの選択**
    - PC に microSD カードを挿して公式ツール **Raspberry Pi Imager** を起動し、機種・**Raspberry Pi OS (Legacy, 64-bit) Lite（Bookworm ベース）**・microSD カードを選択します。
 2. **ストレージ（microSD）選択後に自動で表示されるカスタマイズ設定を入力**
-   - **Hostname（ホスト名）**：`karaoke-mic`（これで `ssh your_user@karaoke-mic.local` で接続できます）
+   - **Hostname（ホスト名）**：`karaoke-mic`（これで `ssh <設定したユーザー名>@karaoke-mic.local` で接続できます）
    - **Localisation（地域設定）**：タイムゾーンを **`Asia/Tokyo`**（東京）に設定します（これにより日本の Wi-Fi リージョン／チャンネル規制が自動適用されます）。
    - **User（ユーザー設定）**：任意のユーザー名（例：`your_user`）とパスワード（例：`YOUR_PASSWORD`）を設定します。
    - **Wi-Fi（無線LAN設定）**：ご自宅の Wi-Fi の SSID（`YOUR_WIFI_SSID`）とパスワード（`YOUR_WIFI_PASSWORD`）を入力します（※ Pi 3B 無印など 2.4GHz 専用機の場合は 2.4GHz 帯の SSID を指定してください）。
@@ -116,7 +116,7 @@ sudo journalctl -u karaoke-mic.service -n 15 --no-pager
   > ⚠️ **SSH ホスト鍵の警告が出た場合**：2台目や OS の焼き直し時に `WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!` と表示されて接続できない場合は、PC 側のターミナルで `ssh-keygen -R karaoke-mic.local` を実行して古い鍵を削除してから再度 `ssh` コマンドを実行してください。
 
 ```bash
-     ssh your_user@karaoke-mic.local
+     ssh <設定したユーザー名>@karaoke-mic.local
     sudo apt-get update && sudo apt-get install -y git
      git clone https://github.com/tmas0002/karaoke-mic-sender.git
      cd karaoke-mic-sender
@@ -157,13 +157,13 @@ sudo systemctl rrrestart karaoke-mic.service
 自宅では有線LANで運用しつつ、「あとで友人宅やイベント会場へ持ち出す時に現地 Wi-Fi へ自動接続させたい」場合は、microSD カードを抜かずに手元の PC から SSH 経由で設定を書き込めます。
 
 ```bash
-ssh your_user@karaoke-mic.local "printf 'WIFI_SSID=YOUR_WIFI_SSID\nWIFI_PASS=YOUR_WIFI_PASSWORD\n' | sudo tee /etc/karaoke-mic/wifi.conf > /dev/null && sudo chmod 600 /etc/karaoke-mic/wifi.conf"
+ssh <設定したユーザー名>@karaoke-mic.local "printf 'WIFI_SSID=YOUR_WIFI_SSID\nWIFI_PASS=YOUR_WIFI_PASSWORD\n' | sudo tee /etc/karaoke-mic/wifi.conf > /dev/null && sudo chmod 600 /etc/karaoke-mic/wifi.conf"
 `
 
 - **ポイント**：自宅にいる間はサービスを再起動（rrestart）しなければ有線LAN接続はそのまま維持され、**次に現地でラズパイの電源を入れた瞬間に自動で指定した Wi-Fi へ接続**します。
 - **自宅の有線LANモードへ戻す場合**：帰宅後に以下のコマンドで空欄に戻すと、次回起動時から再び有線LAN専用モードになります。
 ```bash
-  ssh your_user@karaoke-mic.local "printf 'WIFI_SSID=\nWIFI_PASS=\n' | sudo tee /etc/karaoke-mic/wifi.conf > /dev/null"
+  ssh <設定したユーザー名>@karaoke-mic.local "printf 'WIFI_SSID=\nWIFI_PASS=\n' | sudo tee /etc/karaoke-mic/wifi.conf > /dev/null"
   `
 
 </details>
