@@ -7,3 +7,4 @@ sudo mkdir -p /opt/karaoke-mic /etc/karaoke-mic
 sudo cp mic_sender.py /opt/karaoke-mic/mic_sender.py
 if [ ! -f /etc/karaoke-mic/wifi.conf ]; then sudo cp wifi.conf.example /etc/karaoke-mic/wifi.conf && sudo chmod 600 /etc/karaoke-mic/wifi.conf; fi
 sudo cp karaoke-mic.service /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl enable --now karaoke-mic.service
+sudo systemctl restart karaoke-mic.service
