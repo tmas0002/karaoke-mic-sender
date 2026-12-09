@@ -123,7 +123,7 @@ sudo journalctl -u karaoke-mic.service -n 15 --no-pager
    - microSD カードをラズパイに挿して電源を入れ、手元の PC のターミナル（PowerShell / Linux 端末）から SSH ログインして以下を実行します。
 
 ```bash
-     ssh <設定したユーザー名>@karaoke-mic.local
+   ssh <設定したユーザー名>@karaoke-mic.local
 ```
 
 > ⚠️ **SSH ホスト鍵の警告が出た場合**：2台目や OS の焼き直し時に `WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!` と表示されて接続できない場合は、PC 側のターミナルで 以下のコマンドを実行して古い鍵を削除してから再接続してください。
