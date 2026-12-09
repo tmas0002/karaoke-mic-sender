@@ -83,6 +83,14 @@ chmod +x install.sh
 ./install.sh
 ```
 
+#### 4. 動作確認（サービス稼働・サーバー接続ログの確認）
+- インストール完了後、以下のコマンドでサービスが正常稼働（active (running)）しているか、およびカラオケサーバーへ接続（[WS] Connected）できたかを確認できます。
+
+```bash
+sudo systemctl status karaoke-mic.service --no-pager
+sudo journalctl -u karaoke-mic.service -n 15 --no-pager
+```
+
 ### パターンB：別のPC（Windows / Linux CLI 等）に microSD カードを挿して事前設定する方法
 モニターやキーボードをラズパイに繋がない（ヘッドレス）環境向けのセットアップ手順です。
 
@@ -114,6 +122,14 @@ chmod +x install.sh
      cd karaoke-mic-sender
      chmod +x install.sh
      ./install.sh
+```
+
+#### 4. 動作確認（サービス稼働・サーバー接続ログの確認）
+- インストール完了後、以下のコマンドでサービスが正常稼働（active (running)）しているか、およびカラオケサーバーへ接続（[WS] Connected）できたかを確認できます。
+
+```bash
+sudo systemctl status karaoke-mic.service --no-pager
+sudo journalctl -u karaoke-mic.service -n 15 --no-pager
 ```
 <details>
 <summary><b>▶ オプション：SSH 経由やファイル編集で後から Wi-Fi を切り替える場合</b></summary>
