@@ -39,7 +39,22 @@ def find_server(port=7300):
             if r:
                 return r
     return "127.0.0.1"
-SERVER_HOST = os.getenv("KARAOKE_SERVER_HOST", "") or find_server(SERVER_PORT)
+def find_server(port=7300):
+    import concurrent.futures, subprocess
+    out = subprocess.check_output(['hostname', '-I'], text=True).split()
+    ip = next((x for x in out if '.' in x and not x.startswith('127.')), '192.168.1.1')
+    pfx = '.'.join(ip.split('.')[:3]) + '.'
+    def chk(i):
+        h = pfx + str(i)
+        try:
+            with socket.create_connection((h, port), timeout=0.25): return h
+        except: return None
+    with concurrent.futures.ThreadPoolExecutor(max_workers=64) as ex:
+        for r in ex.map(chk, range(1, 255)):
+            if r: return r
+    return '127.0.0.1'
+
+SERVER_HOST = os.getenv("KARAOKE_SERVER_HOST", "")
 SERVER_PORT = int(os.getenv("KARAOKE_SERVER_PORT", "7300"))
 DUET_MODE = os.getenv("KARAOKE_DUET_MODE", "true").lower() == "true"
 NOISE_GATE = float(os.getenv("KARAOKE_NOISE_GATE", "0.0018"))
