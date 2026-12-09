@@ -44,6 +44,28 @@ flowchart TD
 
 > 📖 **サーバー本体側の構築手順**：Jellyfin 連携や `.env` の設定方法は **[karaoke-new 詳細構築ガイド (`SETUP.md`)](https://github.com/tmas0002/karaoke-new/blob/main/SETUP.md)** をご覧ください。
 
+### 動作要件・推奨機材（ハードウェア・OS・microSD）
+
+| 項目 | 推奨スペック・仕様 | 備考 |
+| :--- | :--- | :--- |
+| **Raspberry Pi 本体** | **Raspberry Pi 4 Model B（2GB以上）** / **Raspberry Pi 5** | 64-bit 対応モデル（Pi 3B+ / Pi Zero 2 W でも動作可）。 |
+| **推奨 OS** | **Raspberry Pi OS (Legacy, 64-bit) Lite**（Bookworm ベース） | モニター不要の常時稼働機のため軽量な Lite 版を推奨。 |
+| **microSD カード** | **16GB 〜 32GB**（最低 **8GB** 以上 / Class 10・UHS-I 以上） | OS 本体と関連ライブラリ一式で約 3〜4GB を使用。 |
+| **電源アダプター** | 各モデル公式推奨の安定した電源（Pi 4 は **5V / 3.0A** 以上） | 電力不足は USB オーディオ認識切れの原因になります。 |
+| **オーディオ機器** | USB クラスコンプライアント対応インターフェース | Steinberg UR22C / M-Audio Duo 等（ドライバ不要）。 |
+
+### 事前準備：Raspberry Pi Imager で OS を microSD カードに書き込む（初回から完全 Wi-Fi 接続する手順）
+
+モニター・キーボード・LANケーブルを一切使わず、**初回起動の瞬間から Wi-Fi 接続と SSH ログインを成功させる**ための書き込み手順です。
+
+1. **デバイス・OS・ストレージの選択**
+   - PC に microSD カードを挿して公式ツール **Raspberry Pi Imager** を起動し、機種・**Raspberry Pi OS (Legacy, 64-bit) Lite（Bookworm ベース）**・microSD カードを選択します。
+2. **「次へ」を押した後の設定画面で「設定を編集する」をクリック**
+   - **「一般」タブ**：ホスト名（karaoke-mic）、ユーザー名・パスワード（例：your_user / YOUR_PASSWORD）、Wi-Fi の SSID（YOUR_WIFI_SSID）とパスワード（YOUR_WIFI_PASSWORD）を入力します（※ Pi 3B 無印など 2.4GHz 専用機の場合は 2.4GHz 帯の SSID を指定してください）。
+   - **「サービス」タブ**：**SSH を有効化する** にチェックを入れ、**「パスワード認証を使う」** を選択して保存し、「はい」で書き込みます。
+3. **書き込み完了後の起動（重要：ファイルは手動編集しない）**
+   - 書き込み完了後、microSD カード内のシステムファイルは書き換えずにそのままラズパイへ挿し、電源を入れて **約 2〜3 分** 待ちます（内部でパーティション拡張と自動再起動が 1 回行われます）。
+
 環境に合わせて、**パターンA** または **パターンB** のいずれかの手順でセットアップしてください。
 
 ### パターンA：Raspberry Pi OS から直接セットアップする方法
@@ -71,16 +93,24 @@ chmod +x install.sh
      cp wifi.conf.example /media/\$USER/bootfs/wifi.conf
      nano /media/\$USER/bootfs/wifi.conf
      ```
+#### `bootfs` 領域への `wifi.conf` 直接配置が役立つ具体的なパターン
+- **ポータブル運用（持ち運び）**：自宅では有線LANで使い、友人宅やイベント会場へ持ち運ぶ時だけ PC のメモ帳等で `bootfs/wifi.conf` に現地の SSID・パスワードを記入して自動接続できます。
+- **ルーター買い替え・パスワード変更時**：旧ルーターが無くなり SSH 接続できなくなった状態でも、microSD を PC に挿して `bootfs/wifi.conf` を書き換えるだけで画面を繋がずに復旧できます。
+- **スマホの SD カードリーダーでの切り替え**：`bootfs` は汎用的な FAT32 形式のため、PC が無い場所でもスマホ用リーダーから編集してテザリング先へ繋ぎ変えられます。
+
 3. **ラズパイ起動後のリモートインストール（PC から SSH 接続）**
    - microSD カードをラズパイに挿して電源を入れ、手元の PC のターミナル（PowerShell / Linux 端末）から SSH ログインして以下を実行します。
      ```bash
-     ssh pi@karaoke-mic.local
+     ssh your_user@karaoke-mic.local
+    sudo apt-get update && sudo apt-get install -y git
      git clone https://github.com/tmas0002/karaoke-mic-sender.git
      cd karaoke-mic-sender
      chmod +x install.sh
      ./install.sh
      ```
-## Wi-Fi 自動接続設定（有線LAN / 無線LAN 両対応）
+## Wi-Fi 自動接続設定（任意機能・通常時は編集不要）
+
+> 💡 **通常運用時は編集不要です**：Raspberry Pi Imager の設定で Wi-Fi を入力した場合や有線LANで運用する場合は、`wifi.conf` を編集しなくてもそのまま動作します。
 
 本機は **有線LAN** と **Wi-Fi（無線LAN）** のどちらでも動作します。
 
@@ -102,6 +132,14 @@ sudo systemctl restart karaoke-mic.service
 - `KARAOKE_SERVER_PORT` : WebSocketポート番号（デフォルト `7300`）
 - `KARAOKE_DUET_MODE` : `true`（2本マイク `MIC1`/`MIC2`）/ `false`（1本マイク `MIC1` のみ）
 - `KARAOKE_NOISE_GATE` : 無音判定しきい値（デフォルト `0.0018`）
+
+## ログインID・パスワードの変更方法（セキュリティ対策）
+
+公開リポジトリや設定例には必ずダミー値を使用し、ご自身のパスワードは外部に公開しないでください。
+
+- **SSH ログイン後に変更する場合（推奨）**：ラズパイへ SSH 接続した状態で `passwd` コマンドを実行し、新しいパスワードを設定します。
+- **microSD の `userconf.txt` で事前設定する場合**：Linux / WSL / Git Bash 等で `echo 'YOUR_PASSWORD' | openssl passwd -6 -stdin` を実行して SHA-512 ハッシュを生成し、`bootfs` ドライブ直下に `userconf.txt` として `your_user:6generated_hash_here` の形式で保存します。
+- **SSH ホスト鍵の警告が出た場合**：2台目や再セットアップ時に `REMOTE HOST IDENTIFICATION HAS CHANGED!` と表示された場合は、PC側で `ssh-keygen -R karaoke-mic.local` を実行してから再接続してください。
 
 ## ライセンス・著作権・免責事項
 
