@@ -123,7 +123,7 @@ sudo journalctl -u karaoke-mic.service -n 15 --no-pager
    - microSD カードをラズパイに挿して電源を入れ、手元の PC のターミナル（PowerShell / Linux 端末）から SSH ログインして以下を実行します。
 
 ```bash
-   ssh <設定したユーザー名>@karaoke-mic.local
+ ssh <設定したユーザー名>@karaoke-mic.local
 ```
 
 > ⚠️ **SSH ホスト鍵の警告が出た場合**：2台目や OS の焼き直し時に `WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!` と表示されて接続できない場合は、PC 側のターミナルで 以下のコマンドを実行して古い鍵を削除してから再接続してください。
@@ -175,6 +175,8 @@ sudo systemctl restart karaoke-mic.service
 ### 有線LAN運用中に、出先用の Wi-Fi 設定を事前に SSH で仕込んでおく方法
 
 自宅では有線LANで運用しつつ、出先の Wi-Fi へ自動接続させたい場合は、SSH 経由で以下のコマンドを実行します。
+
+> ※ コマンド内の **`<設定したユーザー名>`**・**`YOUR_WIFI_SSID`**・**`YOUR_WIFI_PASSWORD`** の3箇所をご自身の環境に合わせて適切な形に変更してからご利用ください。
 
 ```bash
 ssh <設定したユーザー名>@karaoke-mic.local "printf 'WIFI_SSID=YOUR_WIFI_SSID\nWIFI_PASS=YOUR_WIFI_PASSWORD\n' | sudo tee /etc/karaoke-mic/wifi.conf > /dev/null && sudo chmod 600 /etc/karaoke-mic/wifi.conf"
