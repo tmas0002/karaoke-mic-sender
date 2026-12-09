@@ -140,6 +140,7 @@ sudo apt-get update && sudo apt-get install -y git
      cd karaoke-mic-sender
      chmod +x install.sh
      ./install.sh
+     sudo systemctl restart karaoke-mic.service
 ```
 
 #### 4. 動作確認（サービス稼働・サーバー接続ログの確認）
