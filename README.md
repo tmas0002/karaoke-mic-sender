@@ -72,7 +72,7 @@ flowchart TD
 環境に合わせて、**パターンA** または **パターンB** のいずれかの手順でセットアップしてください。
 
 <details>
-<summary><b>▶ パターンA：Raspberry Pi OS から直接セットアップする方法（モニター・キーボード接続時）</b></summary>
+<summary><b>📂 【クリックして展開】パターンA：Raspberry Pi OS から直接セットアップする方法（モニター・キーボード接続時）</b></summary>
 
 ### パターンA：Raspberry Pi OS から直接セットアップする方法
 モニターとキーボードを接続した Raspberry Pi でターミナルを開き、以下のコマンドを順番に実行します。
@@ -97,13 +97,13 @@ sudo journalctl -u karaoke-mic.service -n 15 --no-pager
 </details>
 
 <details>
-<summary><b>▶ パターンB：別のPCから SSH 経由でリモートセットアップする方法（ヘッドレス・推奨）</b></summary>
+<summary><b>📂 【クリックして展開】パターンB：別のPCから SSH 経由でリモートセットアップする方法（ヘッドレス・推奨）</b></summary>
 
 ### パターンB：別のPC（Windows / Linux CLI 等）に microSD カードを挿して事前設定する方法
 モニターやキーボードをラズパイに繋がない（ヘッドレス）環境向けのセットアップ手順です。
 
 <details>
-<summary><b>▶ オプション：<code>wifi.conf</code> を <code>bootfs</code> 領域へ直接配置して Wi-Fi を切り替える場合</b></summary>
+<summary><b>🔧 【クリックして展開】オプション：<code>wifi.conf</code> を <code>bootfs</code> 領域へ直接配置して Wi-Fi を切り替える場合</b></summary>
 
 2. **書き込み済み microSD カードの `bootfs` 領域へ `wifi.conf` を直接配置する方法（任意）**
    - **Windows PC の場合**：microSD カードを挿すとエクスプローラーに認識される `bootfs`（または `boot`）ドライブ直下に、本リポジトリの `wifi.conf.example` を `wifi.conf` にリネームしてコピーし、メモ帳等で `WIFI_SSID` と `WIFI_PASS` を記入します（未設定・デフォルト値のままなら有線LAN動作になります）。
@@ -140,7 +140,7 @@ sudo systemctl status karaoke-mic.service --no-pager
 sudo journalctl -u karaoke-mic.service -n 15 --no-pager
 ```
 <details>
-<summary><b>▶ オプション：SSH 経由やファイル編集で後から Wi-Fi を切り替える場合</b></summary>
+<summary><b>🔧 【クリックして展開】オプション：SSH 経由やファイル編集で後から Wi-Fi を切り替える場合</b></summary>
 
 ## Wi-Fi 自動接続設定（任意機能・通常時は編集不要）
 
