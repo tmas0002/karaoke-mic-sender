@@ -193,6 +193,42 @@ def discover_server(default_host, port):
         pass
     return default_host
 
+def ensure_wifi():
+    conf_path = os.getenv("KARAOKE_WIFI_CONF", "/etc/karaoke-mic/wifi.conf")
+    if not os.path.exists(conf_path):
+        print("[NET] Wired LAN mode (no wifi.conf)")
+        return
+    ssid, pw = "", ""
+    try:
+        with open(conf_path, "r", encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                k, v = line.split("=", 1)
+                k, v = k.strip(), v.strip().strip('"').strip("'")
+                if k == "WIFI_SSID":
+                    ssid = v
+                elif k == "WIFI_PASS":
+                    pw = v
+    except Exception as e:
+        print(f"[NET] wifi.conf read error: {e}")
+        return
+    if not ssid or ssid in ("YOUR_WIFI_SSID", "DEFAULT", "NONE"):
+        print("[NET] Wired LAN mode (default/empty WIFI_SSID)")
+        return
+    print(f"[NET] Connecting to Wi-Fi SSID: {ssid} ...")
+    try:
+        import subprocess
+        subprocess.run(["nmcli", "radio", "wifi", "on"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        res = subprocess.run(["nmcli", "dev", "wifi", "connect", ssid, "password", pw], capture_output=True, text=True, timeout=20)
+        if res.returncode == 0:
+            print(f"[NET] Wi-Fi connected: {ssid}")
+        else:
+            print(f"[NET] Wi-Fi connect warning: {res.stderr.strip()}")
+    except Exception as e:
+        print(f"[NET] Wi-Fi connect error: {e}")
+
 def ws_worker():
     global ws_conn
     while True:
@@ -281,6 +317,7 @@ def find_usb_mic():
     return None, 48000
 
 if __name__ == "__main__":
+    ensure_wifi()
     ensure_wifi()
     threading.Thread(target=rtc_thread, daemon=True).start()
     threading.Thread(target=ws_worker, daemon=True).start()
