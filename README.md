@@ -83,11 +83,11 @@ chmod +x install.sh
 ./install.sh
 ```
 
-<details>
-<summary><b>▶ オプション：<code>wifi.conf</code> を使って後から Wi-Fi を切り替える場合</b></summary>
-
 ### パターンB：別のPC（Windows / Linux CLI 等）に microSD カードを挿して事前設定する方法
 モニターやキーボードをラズパイに繋がない（ヘッドレス）環境向けのセットアップ手順です。
+
+<details>
+<summary><b>▶ オプション：<code>wifi.conf</code> を <code>bootfs</code> 領域へ直接配置して Wi-Fi を切り替える場合</b></summary>
 
 2. **書き込み済み microSD カードの `bootfs` 領域へ `wifi.conf` を直接配置する方法（任意）**
    - **Windows PC の場合**：microSD カードを挿すとエクスプローラーに認識される `bootfs`（または `boot`）ドライブ直下に、本リポジトリの `wifi.conf.example` を `wifi.conf` にリネームしてコピーし、メモ帳等で `WIFI_SSID` と `WIFI_PASS` を記入します（未設定・デフォルト値のままなら有線LAN動作になります）。
@@ -101,6 +101,8 @@ chmod +x install.sh
 - **ルーター買い替え・パスワード変更時**：旧ルーターが無くなり SSH 接続できなくなった状態でも、microSD を PC に挿して `bootfs/wifi.conf` を書き換えるだけで画面を繋がずに復旧できます。
 - **スマホの SD カードリーダーでの切り替え**：`bootfs` は汎用的な FAT32 形式のため、PC が無い場所でもスマホ用リーダーから編集してテザリング先へ繋ぎ変えられます。
 
+</details>
+
 #### 3. ラズパイ起動後のリモートインストール（PC から SSH 接続）
    - microSD カードをラズパイに挿して電源を入れ、手元の PC のターミナル（PowerShell / Linux 端末）から SSH ログインして以下を実行します。
      ```bash
@@ -111,6 +113,9 @@ chmod +x install.sh
      chmod +x install.sh
      ./install.sh
      ```
+<details>
+<summary><b>▶ オプション：SSH 経由やファイル編集で後から Wi-Fi を切り替える場合</b></summary>
+
 ## Wi-Fi 自動接続設定（任意機能・通常時は編集不要）
 
 > 💡 **通常運用時は編集不要です**：Raspberry Pi Imager の設定で Wi-Fi を入力した場合や有線LANで運用する場合は、`wifi.conf` を編集しなくてもそのまま動作します。
