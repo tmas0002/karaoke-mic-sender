@@ -110,11 +110,16 @@ sudo systemctl restart karaoke-mic.service
 - 本ソフトウェアは作成者の趣味の産物として無保証で公開しています。サポート対応は原則行っておらず、改善や機能追加についても「気が向いたらやるかもしれないし、やらないかもしれない」というスタンスで自由に開発しておりますので、あらかじめご了承ください。
 - **開発体制および保証に関する重要な免責事項**：本リポジトリ内のソースコード・設計・実装・設定ファイルおよび `README.md`・`SETUP.md` 等のドキュメント類をはじめ、**公開されている制作物のすべては、**作成者が Google Gemini に開発・執筆を委ねて生成したものであり、作成者自身によるコードや記載内容の精査・正確性の確認・動作および安全性の検証は一切行っておりません。本ソフトウェアやドキュメントの記載内容・利用によって生じた不具合・誤り・セキュリティ上の問題・損害等について作成者は一切の保証およびサポートを行えず、問題が発生した際に対応できる範囲も原則として**本リポジトリの公開停止（非公開化・削除）のみ**となりますので、あらかじめご了承のうえ自己責任にてご利用ください。
 
-### �Z�b�g�A�b�v���̏d�v�⑫�i���@���؍ς݁j
+### �Z�b�g�A�b�v���̏d�v�⑫�i���@���؍ς݁j
 
-- **����OS**�FRaspberry Pi Imager �ł� **Raspberry Pi OS (Legacy, 64-bit) Lite�iBookworm �x�[�X�j** ��I�����Ă��������i�ŐV Trixie �ł� cloud-init �� userconfig.service ����������ꍇ������܂��j�B
+- **����OS**�FRaspberry Pi Imager �ł� **Raspberry Pi OS (Legacy, 64-bit) Lite�iBookworm �x�[�X�j** ��I����Ă��������i�ŐV Trixie �ł� cloud-init �� userconfig.service ����������ꍇ������܂��j�B
 
-- **SSH �z�X�g���̌x�����o���ꍇ**�F2��ڂ�Ă��������� `REMOTE HOST IDENTIFICATION HAS CHANGED!` ���o���ꍇ�́APC���� `ssh-keygen -R karaoke-mic.local` �����s���Ă���Đڑ����Ă��������B
+- **SSH �z�X�g���̌x�����o���ꍇ**�F2��ڂ�Ă��������� `REMOTE HOST IDENTIFICATION HAS CHANGED!` ���o���ꍇ�́APC���� `ssh-keygen -R karaoke-mic.local` ����s���Ă���Đڑ����Ă��������B
 
-- **git �R�}���h�������ꍇ**�FRaspberry Pi OS Lite �ł͏�����Ԃ� `git` ���������̂��߁A�N���[���O�� `sudo apt-get update && sudo apt-get install -y git` �����s���Ă��������B
+- **git �R�}���h�������ꍇ**�FRaspberry Pi OS Lite �ł͏�����Ԃ� `git` ���������̂��߁A�N���[���O�� `sudo apt-get update && sudo apt-get install -y git` ����s���Ă��������B
 
+
+### セットアップ時の重要補足（実機検証済み）
+- **推奨OS**：Raspberry Pi Imager では **Raspberry Pi OS (Legacy, 64-bit) Lite（Bookworm ベース）** を選択してください（最新 Trixie では cloud-init と userconfig.service が競合する場合があります）。
+- **SSH ホスト鍵の警告が出た場合**：2台目や焼き直し時に `REMOTE HOST IDENTIFICATION HAS CHANGED!` が出た場合は、PC側で `ssh-keygen -R karaoke-mic.local` を実行してから再接続してください。
+- **git コマンドが無い場合**：Raspberry Pi OS Lite では初期状態で `git` が未導入のため、クローン前に `sudo apt-get update && sudo apt-get install -y git` を実行してください。
