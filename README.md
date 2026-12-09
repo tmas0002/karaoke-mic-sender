@@ -117,9 +117,3 @@ sudo systemctl restart karaoke-mic.service
 - **SSH �z�X�g���̌x�����o���ꍇ**�F2��ڂ�Ă��������� `REMOTE HOST IDENTIFICATION HAS CHANGED!` ���o���ꍇ�́APC���� `ssh-keygen -R karaoke-mic.local` ����s���Ă���Đڑ����Ă��������B
 
 - **git �R�}���h�������ꍇ**�FRaspberry Pi OS Lite �ł͏�����Ԃ� `git` ���������̂��߁A�N���[���O�� `sudo apt-get update && sudo apt-get install -y git` ����s���Ă��������B
-
-
-### セットアップ時の重要補足（実機検証済み）
-- **推奨OS**：Raspberry Pi Imager では **Raspberry Pi OS (Legacy, 64-bit) Lite（Bookworm ベース）** を選択してください（最新 Trixie では cloud-init と userconfig.service が競合する場合があります）。
-- **SSH ホスト鍵の警告が出た場合**：2台目や焼き直し時に `REMOTE HOST IDENTIFICATION HAS CHANGED!` が出た場合は、PC側で `ssh-keygen -R karaoke-mic.local` を実行してから再接続してください。
-- **git コマンドが無い場合**：Raspberry Pi OS Lite では初期状態で `git` が未導入のため、クローン前に `sudo apt-get update && sudo apt-get install -y git` を実行してください。
