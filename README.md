@@ -1,4 +1,4 @@
-﻿# Karaoke USB Mic Pitch Sender (`karaoke-mic-sender`)
+# Karaoke USB Mic Pitch Sender (`karaoke-mic-sender`)
 
 USBオーディオインターフェース（Steinberg UR22C / M-Audio Duo 等）に接続した有線／ワイヤレスマイクの音声からリアルタイムで音程（MIDIピッチ）と音量を解析し、カラオケ採点サーバー **[Jellyfin Karaoke Pro (`karaoke-new`)](https://github.com/tmas0002/karaoke-new)** へ WebSocket 送信する Raspberry Pi 用常時稼働システムです。
 
@@ -64,7 +64,7 @@ flowchart TD
    - **Hostname（ホスト名）**：`karaoke-mic`（これで `ssh <設定したユーザー名>@karaoke-mic.local` で接続できます）
    - **Localisation（地域設定）**：タイムゾーンを **`Asia/Tokyo`**（東京）に設定します（これにより日本の Wi-Fi リージョン／チャンネル規制が自動適用されます）。
    - **User（ユーザー設定）**：任意のユーザー名（例：`your_user`）とパスワード（例：`YOUR_PASSWORD`）を設定します。
-   - **Wi-Fi（無線LAN設定）**：ご自宅の Wi-Fi の SSID（`YOUR_WIFI_SSID`）とパスワード（`YOUR_WIFI_PASSWORD`）を入力します（※ Pi 3B 無印など 2.4GHz 専用機の場合は 2.4GHz 帯の SSID を指定してください）。
+   - **Wi-Fi（無線LAN設定）**：ご自宅の Wi-Fi の SSID（`YOUR_WIFI_SSID`）とパスワード（`YOUR_WIFI_PASSWORD`）を入力します（**有線LANで接続する場合は、この項目はスキップ／空欄のままで構いません**。※ Pi 3B 無印など 2.4GHz 専用機の場合は 2.4GHz 帯の SSID を指定してください）。
    - **SSH（リモート接続）**：**SSH を有効化** し、**パスワード認証（Password authentication）** を選択して書き込みを開始します。
 3. **書き込み完了後の起動（重要：ファイルは手動編集しない）**
    - 書き込み完了後、microSD カード内のシステムファイルは書き換えずにそのままラズパイへ挿し、電源を入れて **約 2〜3 分** 待ちます（内部でパーティション拡張と自動再起動が 1 回行われます）。
