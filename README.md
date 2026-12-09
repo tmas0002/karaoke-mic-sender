@@ -125,7 +125,12 @@ sudo journalctl -u karaoke-mic.service -n 15 --no-pager
 
 ```bash
      ssh <設定したユーザー名>@karaoke-mic.local
-    sudo apt-get update && sudo apt-get install -y git
+```
+
+2. ラズパイにログインしたら、以下のインストールコマンドを実行します。
+
+```bash
+sudo apt-get update && sudo apt-get install -y git
      git clone https://github.com/tmas0002/karaoke-mic-sender.git
      cd karaoke-mic-sender
      chmod +x install.sh
@@ -158,7 +163,7 @@ sudo nano /etc/karaoke-mic/wifi.conf
 # WIFI_SSID=ご自宅のSSID
 # WIFI_PASS=ご自宅のパスワード
 
-sudo systemctl rrestart karaoke-mic.service
+sudo systemctl restart karaoke-mic.service
 ```
 
 
@@ -180,7 +185,7 @@ ssh <設定したユーザー名>@karaoke-mic.local "printf 'WIFI_SSID=YOUR_WIFI
 
 ## 設定変更（環境変数）
 
-`/etc/systemd/system/karaoke-mic.service` 内の環境変数で変更できます（変更後は `sudo systemctl daemon-reload && sudo systemctl rrestart karaoke-mic.service` を実行）。
+`/etc/systemd/system/karaoke-mic.service` 内の環境変数で変更できます（変更後は `sudo systemctl daemon-reload && sudo systemctl restart karaoke-mic.service` を実行）。
 - `KARAOKE_SERVER_HOST` : `karaoke-new` サーバーPCのIPアドレス
 - `KARAOKE_SERVER_PORT` : WebSocketポート番号（デフォルト `7300`）
 - `KARAOKE_DUET_MODE` : `true`（2本マイク `MIC1`/`MIC2`）/ `false`（1本マイク `MIC1` のみ）
