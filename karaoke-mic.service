@@ -1,6 +1,6 @@
-﻿[Unit]
+[Unit]
 Description=Karaoke USB Mic Pitch Sender
-After=network-online.target sound.target
+After=network-online.target sound.target NetworkManager.service
 Wants=network-online.target
 
 [Service]
@@ -8,6 +8,7 @@ Type=simple
 Environment="KARAOKE_SERVER_PORT=7300"
 Environment="KARAOKE_DUET_MODE=true"
 Environment="KARAOKE_NOISE_GATE=0.0018"
+ExecStartPre=-/opt/karaoke-mic/wifi_connect.sh
 ExecStart=/usr/bin/python3 -u /opt/karaoke-mic/mic_sender.py
 Restart=always
 RestartSec=2
