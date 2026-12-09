@@ -1,4 +1,4 @@
-# Karaoke USB Mic Pitch Sender (`karaoke-mic-sender`)
+﻿# Karaoke USB Mic Pitch Sender (`karaoke-mic-sender`)
 
 USBオーディオインターフェース（Steinberg UR22C / M-Audio Duo 等）に接続した有線／ワイヤレスマイクの音声からリアルタイムで音程（MIDIピッチ）と音量を解析し、カラオケ採点サーバー **[Jellyfin Karaoke Pro (`karaoke-new`)](https://github.com/tmas0002/karaoke-new)** へ WebSocket 送信する Raspberry Pi 用常時稼働システムです。
 
@@ -107,7 +107,7 @@ chmod +x install.sh
    - microSD カードをラズパイに挿して電源を入れ、手元の PC のターミナル（PowerShell / Linux 端末）から SSH ログインして以下を実行します。
   > ⚠️ **SSH ホスト鍵の警告が出た場合**：2台目や OS の焼き直し時に `WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!` と表示されて接続できない場合は、PC 側のターミナルで `ssh-keygen -R karaoke-mic.local` を実行して古い鍵を削除してから再度 `ssh` コマンドを実行してください。
 
-     `ash
+     ````bash
      ssh your_user@karaoke-mic.local
     sudo apt-get update && sudo apt-get install -y git
      git clone https://github.com/tmas0002/karaoke-mic-sender.git
