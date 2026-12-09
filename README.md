@@ -121,7 +121,11 @@ sudo journalctl -u karaoke-mic.service -n 15 --no-pager
 
 #### 3. ラズパイ起動後のリモートインストール（PC から SSH 接続）
    - microSD カードをラズパイに挿して電源を入れ、手元の PC のターミナル（PowerShell / Linux 端末）から SSH ログインして以下を実行します。
-  > ⚠️ **SSH ホスト鍵の警告が出た場合**：2台目や OS の焼き直し時に `WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!` と表示されて接続できない場合は、PC 側のターミナルで `ssh-keygen -R karaoke-mic.local` を実行して古い鍵を削除してから再度 `ssh` コマンドを実行してください。
+  > ⚠️ **SSH ホスト鍵の警告が出た場合**：2台目や OS の焼き直し時に `WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!` と表示されて接続できない場合は、PC 側のターミナルで 以下のコマンドを実行して古い鍵を削除してから再接続してください。
+
+```bash
+ssh-keygen -R karaoke-mic.local
+```
 
 ```bash
      ssh <設定したユーザー名>@karaoke-mic.local
