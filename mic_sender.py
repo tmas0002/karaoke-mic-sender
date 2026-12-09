@@ -3,43 +3,8 @@ import numpy as np, sounddevice as sd
 from av import AudioFrame
 from aiortc import RTCPeerConnection, RTCSessionDescription, MediaStreamTrack
 
-def find_server(port=7300):
-    import concurrent.futures
-    ip = socket.gethostbyname(socket.gethostname())
-    pfx = '.'.join(ip.split('.')[:3]) + '.'
-    def chk(i):
-        h = pfx + str(i)
-        try:
-            with socket.create_connection((h, port), timeout=0.25): return h
-        except: return None
-    with concurrent.futures.ThreadPoolExecutor(max_workers=64) as ex:
-        for r in ex.map(chk, range(1, 255)):
-            if r: return r
-    return '127.0.0.1'
-def find_server(port=7300):
-    import concurrent.futures
-    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-    try:
-        s.connect(("8.8.8.8", 80))
-        ip = s.getsockname()[0]
-    except Exception:
-        ip = "192.168.1.1"
-    finally:
-        s.close()
-    pfx = ".".join(ip.split(".")[:3]) + "."
-    def chk(i):
-        h = pfx + str(i)
-        try:
-            with socket.create_connection((h, port), timeout=0.25):
-                return h
-        except Exception:
-            return None
-    with concurrent.futures.ThreadPoolExecutor(max_workers=64) as ex:
-        for r in ex.map(chk, range(1, 255)):
-            if r:
-                return r
-    return "127.0.0.1"
-def find_server(port=7300):
+def discover_server(host, port=7300):
+    if host: return host
     import concurrent.futures, subprocess
     out = subprocess.check_output(['hostname', '-I'], text=True).split()
     ip = next((x for x in out if '.' in x and not x.startswith('127.')), '192.168.1.1')
