@@ -175,6 +175,8 @@ sudo systemctl restart karaoke-mic.service
 ### 有線LAN運用中に、出先用の Wi-Fi 設定を事前に SSH で仕込んでおく方法
 
 自宅では有線LANで運用しつつ、持ち出し時に現地 Wi-Fi へ自動接続させたい場合は、手元の PC から SSH 経由で設定を書き込めます。
+
+> ※ コマンド内の **<設定したユーザー名>**・**YOUR_WIFI_SSID**・**YOUR_WIFI_PASSWORD** の3箇所をご自身の環境に合わせて書き換えてからご利用ください。
 （※ **<設定したユーザー名>**・**YOUR_WIFI_SSID**・**YOUR_WIFI_PASSWORD** の3箇所をご自身の環境に合わせて書き換えてからご利用ください）</details>
 
 ## 設定変更（環境変数）
