@@ -71,6 +71,9 @@ flowchart TD
 
 環境に合わせて、**パターンA** または **パターンB** のいずれかの手順でセットアップしてください。
 
+<details>
+<summary><b>▶ パターンA：Raspberry Pi OS から直接セットアップする方法（モニター・キーボード接続時）</b></summary>
+
 ### パターンA：Raspberry Pi OS から直接セットアップする方法
 モニターとキーボードを接続した Raspberry Pi でターミナルを開き、以下のコマンドを順番に実行します。
 
@@ -90,6 +93,11 @@ chmod +x install.sh
 sudo systemctl status karaoke-mic.service --no-pager
 sudo journalctl -u karaoke-mic.service -n 15 --no-pager
 ```
+
+</details>
+
+<details>
+<summary><b>▶ パターンB：別のPCから SSH 経由でリモートセットアップする方法（ヘッドレス・推奨）</b></summary>
 
 ### パターンB：別のPC（Windows / Linux CLI 等）に microSD カードを挿して事前設定する方法
 モニターやキーボードをラズパイに繋がない（ヘッドレス）環境向けのセットアップ手順です。
