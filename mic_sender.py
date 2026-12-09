@@ -3,22 +3,6 @@ import numpy as np, sounddevice as sd
 from av import AudioFrame
 from aiortc import RTCPeerConnection, RTCSessionDescription, MediaStreamTrack
 
-def discover_server(host, port=7300):
-    if host: return host
-    import concurrent.futures, subprocess
-    out = subprocess.check_output(['hostname', '-I'], text=True).split()
-    ip = next((x for x in out if '.' in x and not x.startswith('127.')), '192.168.1.1')
-    pfx = '.'.join(ip.split('.')[:3]) + '.'
-    def chk(i):
-        h = pfx + str(i)
-        try:
-            with socket.create_connection((h, port), timeout=0.25): return h
-        except: return None
-    with concurrent.futures.ThreadPoolExecutor(max_workers=64) as ex:
-        for r in ex.map(chk, range(1, 255)):
-            if r: return r
-    return '127.0.0.1'
-
 SERVER_HOST = os.getenv("KARAOKE_SERVER_HOST", "")
 SERVER_PORT = int(os.getenv("KARAOKE_SERVER_PORT", "7300"))
 DUET_MODE = os.getenv("KARAOKE_DUET_MODE", "true").lower() == "true"
@@ -182,6 +166,7 @@ def ensure_wifi():
         print(f"[WIFI] Setup warning: {e}")
 
 def discover_server(default_host, port):
+    if default_host: return default_host
     from concurrent.futures import ThreadPoolExecutor
     try:
         s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
